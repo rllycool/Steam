@@ -1,18 +1,6 @@
 import requests
-
-# Colors
-NC = "\033[0m"
-RED = "\033[31m"
-GREEN = "\033[32m"
-YELLOW = "\033[33m"
-BLUE = "\033[34m"
-MAGENTA = "\033[35m"
-CYAN = "\033[36m"
-WHITE = "\033[37m"
-
-# Steam Web API Key and SteamID64
-STEAM_API_KEY = "FD4AE6F344EBC426C2AF1FB5181E09D9"
-STEAM_USER_ID = "76561198151886923"
+import os
+from dotenv import load_dotenv
 
 def get_player_summary(api_key, steam_ids):
     base_url = "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/"
@@ -88,5 +76,19 @@ def get_recent_games(api_key, steam_ids) :
         print(f"An unexpected error occurred: {req_err}")
 
 # MAIN
+load_dotenv()
+STEAM_API_KEY = os.getenv('STEAM_API_KEY')
+STEAM_USER_ID = os.getenv('STEAM_USER_ID')
+
+# Colors
+NC = "\033[0m"
+RED = "\033[31m"
+GREEN = "\033[32m"
+YELLOW = "\033[33m"
+BLUE = "\033[34m"
+MAGENTA = "\033[35m"
+CYAN = "\033[36m"
+WHITE = "\033[37m"
+
 get_player_summary(STEAM_API_KEY, STEAM_USER_ID)
 get_recent_games(STEAM_API_KEY, STEAM_USER_ID)
