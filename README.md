@@ -1,7 +1,6 @@
 ## About
-This python script pulls a Steam users information using the Steam API.
+This python script pulls a Steam User's information using the Steam API.
 Default configuration shows the top three games sorted by highest playtime over the last two weeks.
-
 
 I mostly use it to look at games I've been playing recently when my PC boots up.
 
