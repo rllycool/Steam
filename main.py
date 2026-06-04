@@ -15,14 +15,14 @@ def get_player_summary(api_key, steam_ids):
         data = response.json() 
 
         print(f"{RED}Steam Overview{NC}")
-        # Parse json file
+
+        # Parse json file and error handle
         if data and "response" in data and "players" in data["response"]:
             user_info = data["response"]["players"]
             if user_info:
                 player_summary = user_info[0]
                 print(f"Display Name: {player_summary.get('personaname')}")
-                # print(f"\tProfile URL: {player_summary.get('profileurl')}")
-                # print(f"\tLast Logoff: {player_summary.get('lastlogoff')}")
+                print(f"Profile URL: {player_summary.get('profileurl')}")
             else:
                 print("No player found with that SteamID.")
         else:
@@ -54,7 +54,6 @@ def get_recent_games(api_key, steam_ids) :
 
         if data and "response" in data:
             game_list = data["response"]["games"]
-            # print(game_list)
             
             print(f"{RED}Recently Played:{NC}")
             for game in game_list:
